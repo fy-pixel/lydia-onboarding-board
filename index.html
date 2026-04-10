@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lydia Riffert — Sr AE Onboarding · LinearB</title>
+<style>
+:root{
+  --bg:#0d0f18;--surface:#151824;--surface2:#1a1e2e;
+  --card:#1d2235;--card-hover:#232843;--border:#272d47;--border2:#333a5a;
+  --accent:#4f6ef7;--accent2:#7c3aed;
+  --green:#10b981;--yellow:#f59e0b;--red:#ef4444;--pink:#ec4899;--cyan:#06b6d4;--orange:#f97316;
+  --text:#e2e8f0;--text-muted:#8b92a9;--text-dim:#505878;
+  --modal-bg:rgba(5,7,15,0.88);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh;overflow-x:auto;}
+
+/* ── HEADER ── */
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:11px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;gap:14px;flex-wrap:wrap;}
+.hdr-left{display:flex;align-items:center;gap:12px;}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0;}
+.hdr-title{font-size:14px;font-weight:700;}
+.hdr-sub{font-size:10px;color:var(--text-muted);margin-top:2px;}
+.hdr-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.pillars{display:flex;gap:5px;}
+.pillar-chip{font-size:9px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.04em;text-transform:uppercase;border:1px solid;}
+.p-product{background:rgba(79,110,247,.12);border-color:rgba(79,110,247,.4);color:#818cf8;}
+.p-sales{background:rgba(236,72,153,.12);border-color:rgba(236,72,153,.4);color:#f472b6;}
+.p-tools{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4);color:#34d399;}
+.hdr-actions{display:flex;gap:6px;align-items:center;}
+.hdr-btn{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:11px;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.hdr-btn:hover{border-color:var(--accent);color:var(--accent);}
+.hdr-btn.connected{border-color:var(--green);color:var(--green);}
+.hdr-btn.eod{border-color:var(--yellow);color:var(--yellow);}
+.hdr-btn.eod:hover{background:rgba(245,158,11,.1);}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--text-dim);}
+.sync-dot.live{background:var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.progress-wrap{display:flex;align-items:center;gap:7px;}
+.progress-label{font-size:10px;color:var(--text-muted);white-space:nowrap;}
+.progress-bar{width:120px;height:4px;background:var(--border);border-radius:99px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s ease;}
+.progress-pct{font-size:11px;font-weight:700;color:var(--accent);min-width:28px;}
+
+/* ── FILTER BAR ── */
+.filter-bar{padding:8px 22px;display:flex;gap:5px;align-items:center;background:var(--bg);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.flabel{font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-right:3px;}
+.fb{padding:3px 9px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:11px;cursor:pointer;transition:all .12s;}
+.fb:hover{border-color:var(--accent);color:var(--accent);}
+.fb.fa{background:var(--accent);border-color:var(--accent);color:#fff;}
+.fb.fa-product{background:rgba(79,110,247,.15);border-color:#818cf8;color:#818cf8;}
+.fb.fa-sales{background:rgba(236,72,153,.15);border-color:#f472b6;color:#f472b6;}
+.fb.fa-tools{background:rgba(16,185,129,.15);border-color:#34d399;color:#34d399;}
+.fb.fa-async{background:rgba(245,158,11,.15);border-color:#fbbf24;color:#fbbf24;}
+.fb.fa-cert{background:rgba(124,58,237,.15);border-color:#c084fc;color:#c084fc;}
+.fb.fa-priority{background:rgba(239,68,68,.15);border-color:#f87171;color:#f87171;}
+
+/* ── BOARD ── */
+.board{display:flex;gap:13px;padding:16px 22px 80px;min-width:max-content;align-items:flex-start;}
+
+/* ── COLUMN ── */
+.col{width:282px;flex-shrink:0;background:var(--surface);border-radius:11px;border:1px solid var(--border);display:flex;flex-direction:column;}
+.col-hdr{padding:12px 13px 8px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:relative;}
+.col-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:11px 11px 0 0;}
+.col-meta{flex:1;}
+.col-title{font-size:12.5px;font-weight:700;}
+.col-date{font-size:10px;color:var(--text-dim);margin-top:2px;}
+.col-count{font-size:10px;font-weight:600;color:var(--text-muted);background:var(--bg);padding:2px 7px;border-radius:99px;border:1px solid var(--border);flex-shrink:0;}
+.col-stats{padding:5px 11px 6px;display:flex;gap:7px;flex-wrap:wrap;min-height:24px;}
+.stat-chip{font-size:9.5px;color:var(--text-dim);display:flex;align-items:center;gap:3px;}
+.sdot{width:5px;height:5px;border-radius:50%;}
+.col-body{padding:7px 6px;display:flex;flex-direction:column;gap:6px;min-height:40px;}
+.col-body.drag-over{background:rgba(79,110,247,.06);border-radius:8px;}
+
+/* ── CARD ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px 11px;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s;position:relative;user-select:none;}
+.card:hover{background:var(--card-hover);box-shadow:0 4px 18px rgba(0,0,0,.5);transform:translateY(-1px);}
+.card.dragging{opacity:.4;cursor:grabbing;}
+.card.done .card-title{text-decoration:line-through;color:var(--text-dim);}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;margin-bottom:5px;}
+.card-title{font-size:12px;font-weight:600;line-height:1.4;color:var(--text);flex:1;}
+.card-actions{display:flex;align-items:center;gap:4px;flex-shrink:0;}
+.drag-handle{color:var(--text-dim);cursor:grab;font-size:13px;padding:1px 2px;line-height:1;}
+.chk{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;margin-top:1px;}
+.chk:hover{border-color:var(--green);}
+.chk.checked{background:var(--green);border-color:var(--green);}
+.chk.checked::after{content:'';width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px);display:block;}
+.card-owner{display:flex;align-items:center;gap:4px;margin-bottom:5px;}
+.odot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+.oname{font-size:10.5px;color:var(--text-muted);}
+.card-tags{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:3px;}
+.tag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:99px;letter-spacing:.03em;text-transform:uppercase;}
+.t-product{background:rgba(79,110,247,.15);color:#818cf8;}
+.t-sales{background:rgba(236,72,153,.15);color:#f472b6;}
+.t-tools{background:rgba(16,185,129,.15);color:#34d399;}
+.t-async{background:rgba(245,158,11,.15);color:#fbbf24;}
+.t-cert{background:rgba(124,58,237,.15);color:#c084fc;}
+.t-priority{background:rgba(239,68,68,.15);color:#f87171;}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+.card-indicators{display:flex;align-items:center;gap:6px;}
+.ci{font-size:9.5px;color:var(--text-dim);display:flex;align-items:center;gap:2px;}
+.ci.active{color:var(--accent);}
+.ci.mention-active{color:var(--yellow);}
+.card-open-hint{font-size:9px;color:var(--text-dim);opacity:0;transition:opacity .15s;}
+.card:hover .card-open-hint{opacity:1;}
+
+/* ── COL ACCENTS ── */
+.col-w1 .col-accent{background:var(--cyan);}.col-w1 .col-title{color:var(--cyan);}
+.col-w2 .col-accent{background:var(--accent);}.col-w2 .col-title{color:var(--accent);}
+.col-w3 .col-accent{background:var(--accent2);}.col-w3 .col-title{color:var(--accent2);}
+.col-w4 .col-accent{background:var(--pink);}.col-w4 .col-title{color:var(--pink);}
+.col-done .col-accent{background:var(--green);}.col-done .col-title{color:var(--green);}
+
+/* ── MODAL OVERLAY ── */
+.modal-overlay{position:fixed;inset:0;background:var(--modal-bg);z-index:500;display:flex;align-items:flex-start;justify-content:center;padding:30px 16px;overflow-y:auto;backdrop-filter:blur(4px);}
+.modal-overlay.hidden{display:none;}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:13px;width:100%;max-width:660px;box-shadow:0 24px 80px rgba(0,0,0,.7);display:flex;flex-direction:column;overflow:hidden;}
+
+/* Modal header */
+.modal-hdr{padding:18px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;}
+.modal-hdr-left{flex:1;}
+.modal-title-input{width:100%;background:transparent;border:none;color:var(--text);font-size:15px;font-weight:700;outline:none;line-height:1.4;resize:none;font-family:inherit;}
+.modal-owner-row{display:flex;align-items:center;gap:5px;margin-top:4px;}
+.owner-label{font-size:11px;color:var(--text-dim);}
+.owner-input{background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--text-muted);font-size:11px;outline:none;padding:1px 0;font-family:inherit;flex:1;max-width:200px;}
+.owner-input:focus{border-bottom-color:var(--accent);}
+.modal-hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:7px;}
+.modal-close{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:18px;line-height:1;padding:2px 4px;border-radius:4px;}
+.modal-close:hover{color:var(--text);background:var(--border);}
+.modal-chk-row{display:flex;align-items:center;gap:6px;}
+.modal-chk-label{font-size:10px;color:var(--text-muted);}
+.big-chk{width:21px;height:21px;border-radius:50%;border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.big-chk:hover{border-color:var(--green);}
+.big-chk.checked{background:var(--green);border-color:var(--green);}
+.big-chk.checked::after{content:'';width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px);display:block;}
+
+/* Modal tags */
+.modal-tags-row{padding:8px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.modal-tag-toggle{font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:99px;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text-dim);transition:all .12s;}
+.modal-tag-toggle.on.t-product{background:rgba(79,110,247,.2);border-color:#818cf8;color:#818cf8;}
+.modal-tag-toggle.on.t-sales{background:rgba(236,72,153,.2);border-color:#f472b6;color:#f472b6;}
+.modal-tag-toggle.on.t-tools{background:rgba(16,185,129,.2);border-color:#34d399;color:#34d399;}
+.modal-tag-toggle.on.t-async{background:rgba(245,158,11,.2);border-color:#fbbf24;color:#fbbf24;}
+.modal-tag-toggle.on.t-cert{background:rgba(124,58,237,.2);border-color:#c084fc;color:#c084fc;}
+.modal-tag-toggle.on.t-priority{background:rgba(239,68,68,.2);border-color:#f87171;color:#f87171;}
+
+/* Modal body */
+.modal-body{padding:16px 20px;display:flex;flex-direction:column;gap:18px;overflow-y:auto;max-height:62vh;}
+.section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-dim);margin-bottom:7px;display:flex;align-items:center;gap:5px;}
+.desc-textarea{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:12px;padding:9px 11px;resize:vertical;min-height:72px;outline:none;font-family:inherit;line-height:1.6;transition:border-color .15s;}
+.desc-textarea:focus{border-color:var(--accent);}
+.desc-textarea::placeholder{color:var(--text-dim);}
+
+/* Links */
+.links-list{display:flex;flex-direction:column;gap:5px;}
+/* View mode chip */
+.link-chip{display:flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:6px 10px;transition:border-color .12s;}
+.link-chip:hover{border-color:var(--border2);}
+.link-chip-icon{font-size:11px;flex-shrink:0;color:var(--text-dim);}
+.link-chip a{color:var(--accent);font-size:12px;font-weight:500;text-decoration:none;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.link-chip a:hover{text-decoration:underline;}
+.link-chip-actions{display:flex;gap:2px;flex-shrink:0;margin-left:auto;}
+/* Edit mode row */
+.link-row{display:flex;gap:5px;align-items:center;background:var(--surface2);border:1px solid var(--accent);border-radius:6px;padding:5px 8px;}
+.link-input{flex:1;background:transparent;border:none;color:var(--text);font-size:11.5px;padding:2px 0;outline:none;font-family:inherit;}
+.link-input::placeholder{color:var(--text-dim);}
+.link-label-input{width:90px;background:transparent;border:none;border-right:1px solid var(--border);color:var(--text);font-size:11.5px;padding:2px 8px 2px 0;outline:none;font-family:inherit;flex-shrink:0;}
+.link-label-input::placeholder{color:var(--text-dim);}
+.icon-btn{background:none;border:none;color:var(--text-dim);cursor:pointer;padding:4px;border-radius:5px;font-size:13px;line-height:1;transition:all .12s;}
+.icon-btn:hover{color:var(--text);background:var(--border);}
+.icon-btn.confirm{color:var(--green);}
+.icon-btn.confirm:hover{color:#fff;background:var(--green);}
+.add-btn{display:flex;align-items:center;gap:5px;background:none;border:1px dashed var(--border);border-radius:6px;color:var(--text-dim);cursor:pointer;font-size:11px;padding:5px 9px;width:100%;transition:all .12s;font-family:inherit;}
+.add-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* Gut Check */
+.gutcheck-list{display:flex;flex-direction:column;gap:10px;}
+.gc-item{background:var(--surface2);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:border-color .15s;}
+.gc-item.known{border-color:rgba(16,185,129,.35);}
+.gc-item.known .gc-q{color:var(--text-dim);}
+.gc-header{display:flex;align-items:flex-start;gap:8px;padding:9px 11px 8px;}
+.gc-num{width:20px;height:20px;border-radius:50%;background:var(--border);color:var(--text-dim);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.gc-item.known .gc-num{background:var(--green);color:#fff;}
+.gc-q{font-size:12px;font-weight:600;color:var(--text);flex:1;line-height:1.45;}
+.gc-del{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:12px;padding:2px 4px;border-radius:4px;flex-shrink:0;}
+.gc-del:hover{color:var(--red);}
+.gc-body{padding:0 11px 9px 39px;display:flex;flex-direction:column;gap:7px;}
+.gc-answer-label{font-size:10px;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.gc-answer{width:100%;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:11.5px;padding:7px 9px;resize:vertical;min-height:50px;outline:none;font-family:inherit;line-height:1.5;transition:border-color .15s;}
+.gc-answer:focus{border-color:var(--accent);}
+.gc-answer::placeholder{color:var(--text-dim);}
+.gc-answer.answered-style{border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.04);}
+.gc-footer{display:flex;align-items:center;justify-content:flex-end;}
+.gc-know-btn{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit;}
+.gc-know-btn:hover{border-color:var(--green);color:var(--green);}
+.gc-know-btn.known{background:var(--green);border-color:var(--green);color:#fff;}
+/* Gut-check blocker warning */
+.gc-blocker{display:none;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:7px;padding:10px 12px;margin-top:-4px;}
+.gc-blocker.show{display:block;}
+.gc-blocker-msg{font-size:12px;color:#f87171;font-weight:600;margin-bottom:7px;}
+.gc-blocker-sub{font-size:11px;color:var(--text-dim);margin-bottom:9px;}
+.gc-blocker-btns{display:flex;gap:7px;}
+.gc-force-btn{padding:5px 12px;background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.4);border-radius:6px;color:#f87171;font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s;}
+.gc-force-btn:hover{background:rgba(239,68,68,.3);}
+.gc-back-btn{padding:5px 12px;background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-muted);font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s;}
+.gc-back-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ── NOTES with @mention ── */
+.notes-wrap{position:relative;}
+.notes-area{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:12px;padding:9px 11px;resize:vertical;min-height:90px;outline:none;font-family:inherit;line-height:1.6;transition:border-color .15s;}
+.notes-area:focus{border-color:var(--accent);}
+.notes-area::placeholder{color:var(--text-dim);}
+.notes-hint{font-size:10px;color:var(--text-dim);margin-top:4px;}
+.notes-hint span{color:var(--yellow);font-weight:600;}
+
+/* Mention pills in notes preview */
+.mention-tag{display:inline-flex;align-items:center;background:rgba(245,158,11,.15);color:#fbbf24;border-radius:4px;padding:0 4px;font-size:11px;font-weight:600;}
+
+/* Move row */
+.move-row{display:flex;gap:5px;flex-wrap:wrap;}
+.move-btn{padding:4px 10px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:11px;cursor:pointer;transition:all .12s;}
+.move-btn:hover{border-color:var(--accent);color:var(--accent);}
+.move-btn.current-col{border-color:var(--accent);color:var(--accent);background:rgba(79,110,247,.1);}
+
+/* ── @MENTION DROPDOWN ── */
+#mentionDropdown{
+  position:fixed;z-index:9999;
+  background:var(--surface);border:1px solid var(--border2);border-radius:9px;
+  box-shadow:0 8px 32px rgba(0,0,0,.6);
+  width:240px;overflow:hidden;display:none;
+}
+.mention-item{padding:8px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:background .1s;}
+.mention-item:hover,.mention-item.selected{background:var(--card-hover);}
+.mention-name{font-size:12px;font-weight:600;color:var(--text);}
+.mention-role{font-size:10px;color:var(--text-dim);}
+.mention-no-slack{font-size:9px;color:var(--red);opacity:.7;}
+
+/* ── EOD MODAL ── */
+.eod-overlay{position:fixed;inset:0;background:var(--modal-bg);z-index:600;display:flex;align-items:center;justify-content:center;padding:30px 16px;backdrop-filter:blur(4px);}
+.eod-overlay.hidden{display:none;}
+.eod-modal{background:var(--surface);border:1px solid var(--border2);border-radius:13px;width:100%;max-width:580px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.7);}
+.eod-hdr{padding:16px 20px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.eod-title{font-size:14px;font-weight:700;}
+.eod-sub{font-size:10px;color:var(--text-muted);margin-top:2px;}
+.eod-body{padding:14px 20px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:12px;}
+.eod-person{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:11px 13px;}
+.eod-person-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.eod-person-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.eod-person-name{font-size:13px;font-weight:700;}
+.eod-person-role{font-size:10px;color:var(--text-dim);}
+.eod-no-slack{font-size:9px;color:var(--red);font-weight:600;margin-left:auto;}
+.eod-item{background:var(--surface2);border-radius:6px;padding:8px 10px;margin-bottom:5px;}
+.eod-card-title{font-size:11px;font-weight:600;color:var(--text-muted);margin-bottom:4px;}
+.eod-note{font-size:11.5px;color:var(--text);line-height:1.5;}
+.eod-empty{text-align:center;padding:20px;color:var(--text-dim);font-size:12px;}
+.eod-footer{padding:12px 20px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px;}
+.eod-token-row{display:flex;gap:7px;align-items:center;}
+.eod-token-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:6px 10px;font-size:11px;color:var(--text);font-family:monospace;outline:none;}
+.eod-token-input:focus{border-color:var(--accent);}
+.eod-token-label{font-size:10px;color:var(--text-dim);white-space:nowrap;}
+.eod-token-save{padding:6px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;color:var(--text-muted);font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.eod-token-save:hover{border-color:var(--accent);color:var(--accent);}
+.eod-footer-btns{display:flex;gap:8px;justify-content:flex-end;}
+.eod-send-status{font-size:10px;font-weight:600;margin-left:auto;padding:2px 7px;border-radius:5px;}
+.eod-send-status.sending{color:#fbbf24;background:rgba(251,191,36,.1);}
+.eod-send-status.sent{color:#34d399;background:rgba(52,211,153,.1);}
+.eod-send-status.failed{color:var(--red);background:rgba(239,68,68,.1);}
+.eod-token-ok{font-size:9px;color:#34d399;font-weight:600;}
+.hidden{display:none!important;}
+.btn-primary{padding:7px 16px;background:var(--accent);border:none;border-radius:7px;color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:opacity .15s;font-family:inherit;}
+.btn-primary:hover{opacity:.85;}
+.btn-secondary{padding:7px 14px;background:none;border:1px solid var(--border);border-radius:7px;color:var(--text-muted);font-size:12px;cursor:pointer;transition:all .15s;font-family:inherit;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ── FILE SYNC BANNER ── */
+.sync-banner{background:rgba(79,110,247,.1);border-bottom:1px solid rgba(79,110,247,.2);padding:7px 22px;font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:8px;}
+.sync-banner.hidden{display:none;}
+.sync-banner a{color:var(--accent);cursor:pointer;text-decoration:underline;}
+
+/* Divider */
+hr.sdiv{border:none;border-top:1px solid var(--border);margin:0;}
+
+/* Empty state */
+.empty-state{text-align:center;padding:16px 10px;color:var(--text-dim);font-size:12px;}
+
+/* Toast */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--green);color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;z-index:999;}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast.warn{background:var(--yellow);color:#000;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- FILE SYNC BANNER -->
+<div class="sync-banner" id="syncBanner">
+  💾 Auto-save not connected. <a onclick="connectFile()">Click here to connect a state file</a> so the 5pm Slack summary can run automatically. The file saves to your chosen location on every note change.
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="hdr-left">
+    <div class="avatar">LR</div>
+    <div>
+      <div class="hdr-title">Lydia Riffert — Sr AE Onboarding</div>
+      <div class="hdr-sub">LinearB · Start: Mon Apr 13, 2026 · 4-Week Ramp</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="pillars">
+      <span class="pillar-chip p-product">📘 Product</span>
+      <span class="pillar-chip p-sales">🎯 Sales Cycle</span>
+      <span class="pillar-chip p-tools">🛠 Tools</span>
+    </div>
+    <div class="hdr-actions">
+      <button class="hdr-btn" id="fileBtn" onclick="connectFile()" title="Connect auto-save file">
+        <div class="sync-dot" id="syncDot"></div><span id="fileBtnLabel">Connect file</span>
+      </button>
+      <button class="hdr-btn eod" onclick="openEOD()" title="Preview & send EOD Slack summary">
+        📤 EOD Summary
+      </button>
+    </div>
+    <div class="progress-wrap">
+      <span class="progress-label">Progress</span>
+      <div class="progress-bar"><div class="progress-fill" id="gFill" style="width:0%"></div></div>
+      <span class="progress-pct" id="gPct">0%</span>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="flabel">Filter</span>
+  <button class="fb fa" data-f="all" onclick="setFilter('all',this)">All</button>
+  <button class="fb" data-f="product" onclick="setFilter('product',this)">📘 Product</button>
+  <button class="fb" data-f="sales" onclick="setFilter('sales',this)">🎯 Sales Cycle</button>
+  <button class="fb" data-f="tools" onclick="setFilter('tools',this)">🛠 Tools</button>
+  <button class="fb" data-f="async" onclick="setFilter('async',this)">💬 Async Intros</button>
+  <button class="fb" data-f="cert" onclick="setFilter('cert',this)">🏆 Cert</button>
+  <button class="fb" data-f="priority" onclick="setFilter('priority',this)">🔴 Priority</button>
+</div>
+
+<!-- BOARD -->
+<div class="board" id="board">
+  <div class="col col-w1" id="col-w1">
+    <div class="col-hdr"><div class="col-accent"></div><div class="col-meta"><div class="col-title">Week 1</div><div class="col-date">Apr 13–18 · Foundation</div></div><span class="col-count" id="cnt-w1"></span></div>
+    <div class="col-stats" id="stats-w1"></div>
+    <div class="col-body" id="body-w1" ondragover="onDragOver(event)" ondrop="onDrop(event,'w1')" ondragleave="onDragLeave(event)"></div>
+  </div>
+  <div class="col col-w2" id="col-w2">
+    <div class="col-hdr"><div class="col-accent"></div><div class="col-meta"><div class="col-title">Week 2</div><div class="col-date">Apr 20–25 · Product &amp; Market</div></div><span class="col-count" id="cnt-w2"></span></div>
+    <div class="col-stats" id="stats-w2"></div>
+    <div class="col-body" id="body-w2" ondragover="onDragOver(event)" ondrop="onDrop(event,'w2')" ondragleave="onDragLeave(event)"></div>
+  </div>
+  <div class="col col-w3" id="col-w3">
+    <div class="col-hdr"><div class="col-accent"></div><div class="col-meta"><div class="col-title">Week 3</div><div class="col-date">Apr 27–May 2 · Sales Process</div></div><span class="col-count" id="cnt-w3"></span></div>
+    <div class="col-stats" id="stats-w3"></div>
+    <div class="col-body" id="body-w3" ondragover="onDragOver(event)" ondrop="onDrop(event,'w3')" ondragleave="onDragLeave(event)"></div>
+  </div>
+  <div class="col col-w4" id="col-w4">
+    <div class="col-hdr"><div class="col-accent"></div><div class="col-meta"><div class="col-title">Week 4</div><div class="col-date">May 4–9 · Ramp &amp; Certify</div></div><span class="col-count" id="cnt-w4"></span></div>
+    <div class="col-stats" id="stats-w4"></div>
+    <div class="col-body" id="body-w4" ondragover="onDragOver(event)" ondrop="onDrop(event,'w4')" ondragleave="onDragLeave(event)"></div>
+  </div>
+  <div class="col col-done">
+    <div class="col-hdr"><div class="col-accent"></div><div class="col-meta"><div class="col-title">✓ Completed</div><div class="col-date">All finished items</div></div><span class="col-count" id="cnt-done">0</span></div>
+    <div class="col-stats" id="stats-done"></div>
+    <div class="col-body" id="body-done" ondragover="onDragOver(event)" ondrop="onDrop(event,'done')" ondragleave="onDragLeave(event)"><div class="empty-state">No items completed yet</div></div>
+  </div>
+</div>
+
+<!-- CARD DETAIL MODAL -->
+<div class="modal-overlay hidden" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <div class="modal-hdr">
+      <div class="modal-hdr-left">
+        <textarea class="modal-title-input" id="mTitle" rows="2" placeholder="Card title..." oninput="autoResize(this);saveModal()"></textarea>
+        <div class="modal-owner-row">
+          <span class="owner-label">Owner:</span>
+          <input class="owner-input" id="mOwner" type="text" placeholder="Assignee / trainer" oninput="saveModal()">
+        </div>
+      </div>
+      <div class="modal-hdr-right">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-chk-row"><span class="modal-chk-label">Mark done</span><div class="big-chk" id="mChk" onclick="requestModalDone()"></div></div>
+      </div>
+    </div>
+    <div class="modal-tags-row" id="mTagsRow"><span class="flabel" style="margin-right:2px;">Labels:</span></div>
+    <div class="modal-body">
+      <div>
+        <div class="section-label">📄 Description</div>
+        <textarea class="desc-textarea" id="mDesc" placeholder="Context, goals, what to cover..." oninput="saveModal()"></textarea>
+      </div>
+      <hr class="sdiv">
+      <div>
+        <div class="section-label">🔗 Resources &amp; Links <span style="font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-dim);">— Confluence, Google Drive, Gong recordings</span></div>
+        <div class="links-list" id="mLinksList"></div>
+        <button class="add-btn" onclick="addLink()">+ Add resource link</button>
+      </div>
+      <hr class="sdiv">
+      <div>
+        <div class="section-label">🧠 Gut Check <span style="font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-dim);">— can you answer these before marking Done?</span></div>
+        <div class="gc-blocker" id="gcBlocker">
+          <div class="gc-blocker-msg" id="gcBlockerMsg"></div>
+          <div class="gc-blocker-sub">Work through the gut-check questions or mark done anyway.</div>
+          <div class="gc-blocker-btns">
+            <button class="gc-back-btn" onclick="dismissBlocker()">← Go back</button>
+            <button class="gc-force-btn" onclick="forceDone()">Mark done anyway</button>
+          </div>
+        </div>
+        <div class="gutcheck-list" id="mQuestionsList"></div>
+        <button class="add-btn" onclick="addQuestion()">+ Add gut-check question</button>
+      </div>
+      <hr class="sdiv">
+      <div class="notes-wrap">
+        <div class="section-label">✏️ Notes &amp; @Mentions <span style="font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-dim);">— tag teammates to include in EOD Slack summary</span></div>
+        <textarea class="notes-area" id="mNotes" placeholder="Key takeaways, action items, follow-ups... Type @ to tag a teammate" oninput="onNotesInput(event);saveModal()"></textarea>
+        <div class="notes-hint">Type <span>@name</span> to tag a LinearB teammate — they'll get a Slack DM with your note at 5pm EDT</div>
+      </div>
+      <hr class="sdiv">
+      <div>
+        <div class="section-label">📦 Move to Week</div>
+        <div class="move-row" id="mMoveRow"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EOD SUMMARY MODAL -->
+<div class="eod-overlay hidden" id="eodOverlay" onclick="closeEODOutside(event)">
+  <div class="eod-modal">
+    <div class="eod-hdr">
+      <div>
+        <div class="eod-title">📤 Slack Summary</div>
+        <div class="eod-sub">Sends a DM to each tagged teammate · <span id="eodDate"></span></div>
+      </div>
+      <button class="modal-close" onclick="closeEOD()">✕</button>
+    </div>
+    <div class="eod-body" id="eodBody"></div>
+    <div class="eod-footer">
+      <div class="eod-token-row">
+        <span class="eod-token-label">Slack Bot Token</span>
+        <input class="eod-token-input" id="eodTokenInput" type="password" placeholder="xoxb-…" oninput="onTokenInput()"/>
+        <button class="eod-token-save" onclick="saveToken()">Save</button>
+        <span class="eod-token-ok hidden" id="eodTokenOk">✓ saved</span>
+      </div>
+      <div class="eod-footer-btns">
+        <button class="btn-secondary" onclick="closeEOD()">Close</button>
+        <button class="btn-primary" id="eodSendBtn" onclick="sendEODNow()">Send DMs</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- @MENTION DROPDOWN -->
+<div id="mentionDropdown"></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── TEAM MEMBERS ──────────────────────────────────────────────────────────────
+const TEAM = [
+  {name:'Chris Colosimo',   handle:'ChrisColosimo',   userId:'U06K3E1MSQ6', role:'AE / Sales Trainer'},
+  {name:'Angela Imanuel',   handle:'AngelaImanuel',   userId:'U08JZNXDS13', role:'RevOps / SalesOps'},
+  {name:'Ben Rouff',        handle:'BenRouff',        userId:'U03S0N2TQ4R', role:'Sr. BDR Manager'},
+  {name:'Ivan Torres',      handle:'IvanTorres',      userId:'U02Q9B2N4HW', role:'Mgr, Enterprise Sales'},
+  {name:'Amit Mohleji',     handle:'AmitMohleji',     userId:'U03K7LYKSHJ', role:'Dir. Solutions Architecture'},
+  {name:'Sean Huntsinger',  handle:'SeanHuntsinger',  userId:'U030XBQSD29', role:'AE'},
+  {name:'Ben Lloyd Pearson',handle:'BenLloydPearson', userId:'U04U1AZ6ECT', role:'Dir. Developer Experience'},
+  {name:'Ken Schoof',       handle:'KenSchoof',       userId:'U09TD2NBWLW', role:'Solutions Architect'},
+  {name:'Gaurav Sajwan',    handle:'GauravSajwan',    userId:'U08HZ28PD7V', role:'Solution Architect'},
+  {name:'Jeff Zapotoczny',  handle:'JeffZapotoczny',  userId:'U0A6UTF4KHQ', role:'VP, Customer Success'},
+  {name:'Fang Yuan',        handle:'FangYuan',        userId:'U02G9D83EDT', role:'Head of Sales'},
+];
+
+// ─── TAG CONFIG ────────────────────────────────────────────────────────────────
+const TAG_LABELS = {product:'Product',sales:'Sales Cycle',tools:'Tools & Ops',async:'Async Intro',cert:'Certification',priority:'Priority'};
+const TAG_COLORS = {product:'#818cf8',sales:'#f472b6',tools:'#34d399',async:'#fbbf24',cert:'#c084fc',priority:'#f87171'};
+const COL_LABELS = {w1:'Week 1',w2:'Week 2',w3:'Week 3',w4:'Week 4',done:'Completed'};
+
+// ─── CARD DEFAULTS (with Confluence links) ────────────────────────────────────
+const DEFAULTS = [
+  // ── WEEK 1 ──
+  {id:'w1-1',col:'w1',title:'Company & Space Overview',owner:'Fang Yuan',tags:['product','priority'],
+   desc:'LinearB value prop, market context, who buys us and why. Frame the engineering intelligence space.',
+   links:[],
+   questions:[
+     {q:'What is our primary differentiator vs. competitors?',a:'',answered:false},
+     {q:'Who is the primary economic buyer and what keeps them up at night?',a:'',answered:false},
+     {q:'What is the engineering intelligence space and who are the key players?',a:'',answered:false},
+     {q:'What does LinearB measure that other tools don\'t?',a:'',answered:false},
+     {q:'What\'s the one-sentence pitch you\'d use in a cold call opener?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w1-2',col:'w1',title:"Understanding the Buyer's World",owner:'Self-study',tags:['product'],
+   desc:"SCM tools (GitHub, GitLab, Bitbucket, ADO), PM tools (Jira, ADO), AI coding tools (Claude, Cursor, Copilot, Amazon Q). Know what data we pull and how — buyers ask this on calls.",
+   links:[
+     {label:'LinearB Concepts via Analogies',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2304737281'},
+     {label:'Connectivity Diagram',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/4050878490'},
+     {label:'Compatibility Matrices',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2308833281'},
+   ],
+   questions:[
+     {q:'What data do we pull from GitHub vs. GitLab — any differences?',a:'',answered:false},
+     {q:'Which AI coding tools do we integrate with, and what data do we capture?',a:'',answered:false},
+     {q:'What is the difference between a code commit, PR, and deployment in our data model?',a:'',answered:false},
+     {q:'Which PM tools do we integrate with and what data flows in?',a:'',answered:false},
+     {q:'If a prospect uses Azure DevOps for both code and PM, what does our integration look like?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w1-3',col:'w1',title:'Git & PM Tool Training',owner:'Amit Mohleji',tags:['product','tools'],
+   desc:'Git workflows, LinearB PM integrations, how engineering teams operate day-to-day.',
+   links:[
+     {label:'LinearB Concepts via Analogies',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2304737281'},
+     {label:'Compatibility Matrices',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2308833281'},
+     {label:'gitStream Setup Questionnaire',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/4236410885'},
+     {label:'GitStream Flow Diagrams',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/4250959880'},
+   ],
+   questions:[
+     {q:'What is PR cycle time and why does it matter to an Engineering Manager?',a:'',answered:false},
+     {q:'How does LinearB sync with Jira — what data flows in vs. out?',a:'',answered:false},
+     {q:'What git workflows (trunk-based, feature branching) does LinearB support?',a:'',answered:false},
+     {q:'How does LinearB handle mono-repos vs. multi-repo setups?',a:'',answered:false},
+     {q:'What is the technical onboarding checklist for connecting a new customer\'s GitHub org?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w1-4a',col:'w1',title:'Salesforce (Revenue) — Training',owner:'Angela Imanuel',tags:['tools','priority'],
+   desc:"Salesforce is our system of record. Learn: opportunity creation, stage criteria, MEDDPICC field entry, activity logging, and forecast categories (Commit / Best Case / Pipeline / Omitted). Must be current by EOD every Friday.",
+   links:[
+     {label:'Cheatsheets & Quick Tips',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2118025239'},
+     {label:'LinearB SaaS Environments',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2465464336'},
+   ],
+   questions:[
+     {q:'What are the exact MEDDPICC field labels in our Salesforce instance?',a:'',answered:false},
+     {q:'What stage criteria must be met before moving a deal to "Demo Complete"?',a:'',answered:false},
+     {q:'What activity must be logged in Salesforce after every customer call?',a:'',answered:false},
+     {q:'What are the four forecast category definitions (Commit, Best Case, Pipeline, Omitted)?',a:'',answered:false},
+     {q:'What is the process for creating a new opportunity from scratch in SFDC?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w1-4b',col:'w2',title:'Gong (Forecasting) — Training',owner:'Chris Colosimo',tags:['tools','priority'],
+   desc:"Gong is our call intelligence and forecast hygiene tool. Required format for all next-step notes: 'DATE - INITIALS - Next Step Synopsis' (e.g. 4/20 - LR - Call w. Procurement on 4/23). Review own calls weekly with manager.",
+   links:[
+     {label:'Cheatsheets & Quick Tips',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2118025239'},
+   ],
+   questions:[
+     {q:'What is the exact next-step note format required in Gong?',a:'',answered:false},
+     {q:'How do you pull a call recording and share it with your manager for deal review?',a:'',answered:false},
+     {q:'What trackers or scorecards are used in Gong to QA calls?',a:'',answered:false},
+     {q:'How do you use Gong to prep for a follow-up call — what signals do you look for?',a:'',answered:false},
+     {q:'How often must forecast hygiene notes be updated and what triggers an update?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w1-4c',col:'w4',title:'PandaDoc (Contracts) — Training',owner:'Angela Imanuel',tags:['tools'],
+   desc:"PandaDoc is our contract platform. Learn: finding the right template, building an order form, approval workflows, tracking status, and countersigning. Never send a contract without the correct approval chain.",
+   links:[
+     {label:'Cheatsheets & Quick Tips',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2118025239'},
+   ],
+   questions:[
+     {q:'Where do you find the correct MSA/order form template to start a deal?',a:'',answered:false},
+     {q:'What approval is required before sending a contract to a prospect?',a:'',answered:false},
+     {q:'What happens if a prospect wants to redline our standard terms?',a:'',answered:false},
+     {q:'How do you track contract status and who gets notified when it\'s signed?',a:'',answered:false},
+     {q:'What is our countersigning process after the prospect signs?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w1-5',col:'w1',title:'Async Intro: Ivan Torres',owner:'Lydia',tags:['async'],
+   desc:'Pipeline gen + ICP context. Ask about the outbound motion and what sequences work best.',
+   links:[],questions:[],notes:''},
+  {id:'w1-6',col:'w1',title:'Async Intro: Amit Mohleji',owner:'Lydia',tags:['async'],
+   desc:'Engineering context, product depth. Ask what integration questions come up most from new prospects.',
+   links:[],questions:[],notes:''},
+  {id:'w1-7',col:'w1',title:'Async Intro: Ben Rouff',owner:'Lydia',tags:['async'],
+   desc:'Pipeline gen strategy, territory context.',
+   links:[],questions:[],notes:''},
+
+  // ── WEEK 2 ──
+  {id:'w2-1',col:'w2',title:'Product Deep Dive: Home + Productivity & Metrics Tabs',owner:'Self-study (Demo Recordings)',tags:['product','priority'],
+   desc:'Key Q: What does an EM or VP see first? What metrics matter per persona? How do you read them?',
+   links:[
+     {label:'Dashboard Cheatsheet',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2145157134'},
+     {label:'LinearB AI Features Demystified',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/4173725714'},
+     {label:'Cheatsheets & Quick Tips',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2118025239'},
+     {label:'Useful Diagrams (Cycle Time)',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/3703799819'},
+     {label:'LinearB SaaS Environments (Demo)',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2465464336'},
+   ],
+   questions:[
+     {q:'What is the #1 metric each persona (EM, VP Eng, CTO) cares about in the Home tab?',a:'',answered:false},
+     {q:'How does LinearB define "cycle time" and which sub-metrics make it up?',a:'',answered:false},
+     {q:'What are the four DORA metrics and how does LinearB track each one?',a:'',answered:false},
+     {q:'How would you explain PR throughput to a non-technical VP in plain language?',a:'',answered:false},
+     {q:'What does the AI Insights feature surface and how do you demo it for maximum impact?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w1-8',col:'w1',title:'ICP Deep Dive',owner:'Ivan Torres',tags:['sales','priority'],
+   desc:'Who we sell to and why they buy. Master the ICP before you touch outbound. Knowing the wrong ICP = wasted sequences.',
+   links:[
+     {label:'LinearB SaaS Environments',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2465464336'},
+   ],
+   questions:[
+     {q:'What does our ideal customer profile look like (industry, company size, tech stack)?',a:'',answered:false},
+     {q:'What are the top 3 pain points that resonate most at the ICP level in outreach?',a:'',answered:false},
+     {q:'What LinkedIn or intent signals indicate a prospect is high-priority right now?',a:'',answered:false},
+     {q:'How do you quickly disqualify a prospect that looks like ICP but isn\'t?',a:'',answered:false},
+     {q:'What is our estimated TAM and what tools do we use to find and prioritize targets?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w1-9',col:'w1',title:'Pipeline Generation Training',owner:'Ben Rouff',tags:['sales','priority'],
+   desc:'Outbound motion, sequencing strategy, call openers. Directly feeds the Week 4 pipeline activity target of 10+ sequences and 3+ meetings booked.',
+   links:[
+     {label:'LinearB SaaS Environments',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2465464336'},
+   ],
+   questions:[
+     {q:'What sequences have the highest reply rate and why do they work?',a:'',answered:false},
+     {q:'What are the best cold call openers for reaching an Engineering VP?',a:'',answered:false},
+     {q:'How do you personalize outreach at scale without sacrificing quality?',a:'',answered:false},
+     {q:'What is the weekly pipeline generation activity target for a ramping AE?',a:'',answered:false},
+     {q:'How do you prioritize your outbound list when you have more targets than time?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w2-3',col:'w2',title:'Competitive Landscape Training',owner:'Ben Lloyd Pearson',tags:['sales'],
+   desc:"Key competitors, battle cards, objection handling. MEDDPICC 'C' = Competition — includes 'do nothing' as a competitor.",
+   links:[
+     {label:'Product Comparison Matrix',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2818342928'},
+     {label:'LinearB vs Jellyfish',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2818867202'},
+     {label:'LinearB vs GetDX',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2817720328'},
+     {label:'LinearB vs Allstacks',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2817622024'},
+     {label:'LinearB vs Swarmia',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2818867212'},
+     {label:'LinearB vs Waydev',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2817785860'},
+     {label:'LinearB vs Hatica',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2827288589'},
+     {label:'LinearB vs Pluralsight Flow',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2827354120'},
+     {label:'LinearB vs Plandek',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2817818638'},
+     {label:'LinearB vs Faros AI',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2817818628'},
+   ],
+   questions:[
+     {q:'Who is our most common competitive threat and what is our primary win strategy?',a:'',answered:false},
+     {q:'How do you handle the "do nothing / status quo" objection?',a:'',answered:false},
+     {q:'How does LinearB compare to Jellyfish on key capabilities and pricing perception?',a:'',answered:false},
+     {q:'What 3 discovery questions surface whether a competitor is already being evaluated?',a:'',answered:false},
+     {q:'What is our fastest path to a win when we\'re in a head-to-head competitive situation?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w2-4',col:'w2',title:'Pricing & Packaging Training',owner:'Chris Colosimo',tags:['tools'],
+   desc:'Tiers, packaging logic, discounting guardrails. Know your negotiation limits before paper process conversations in Week 4.',
+   links:[
+     {label:'Cheatsheets & Quick Tips',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2118025239'},
+   ],
+   questions:[
+     {q:'What are our product tiers and what is included at each level?',a:'',answered:false},
+     {q:'What is the floor for discounting without VP approval?',a:'',answered:false},
+     {q:'What logic determines whether a deal is priced per-seat vs. platform?',a:'',answered:false},
+     {q:'How do you handle a prospect who wants a feature that\'s only in a higher tier?',a:'',answered:false},
+     {q:'What is our renewal process and how does expansion pricing work?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w2-5',col:'w2',title:'Async Intro: Ken Schoof',owner:'Lydia',tags:['async'],desc:'Leadership alignment, company priorities.',links:[],questions:[],notes:''},
+  {id:'w2-6',col:'w2',title:'Async Intro: Gaurav Sajwan',owner:'Lydia',tags:['async'],desc:'CS/solutions context — what does a successful customer look like post-sale?',links:[],questions:[],notes:''},
+
+  // ── WEEK 3 ──
+  {id:'w3-1',col:'w3',title:'MEDDPICC + 3MOT + BANT + Forecast Training',owner:'Chris Colosimo',tags:['sales','priority'],
+   desc:'Metrics · Economic Buyer · Decision Criteria · Decision Process · Paper Process · Identify Pain · Champion · Competition. Update MEDDPICC in Salesforce after every call. Gaps = next discovery agenda.',
+   links:[
+     {label:'Cheatsheets & Quick Tips',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2118025239'},
+   ],
+   questions:[
+     {q:'How do you identify the real Economic Buyer vs. a champion or influencer?',a:'',answered:false},
+     {q:'What does 3MOT stand for and when in the sales cycle do you apply it?',a:'',answered:false},
+     {q:'What MEDDPICC fields must be complete before a deal is forecast-eligible?',a:'',answered:false},
+     {q:'What does BANT tell you that MEDDPICC doesn\'t, and when do you use each?',a:'',answered:false},
+     {q:'How do you test whether a "Champion" is real vs. just friendly?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w3-2',col:'w3',title:'Sales Cycle Mastery: All 6 Stages',owner:'Self-study (Deck Slides 5–11)',tags:['sales'],
+   desc:"Cold Call → Demo → POC Setup → Data Validation → Mid-Trial → Paper Process. Know your intention and ideal next step before every call.\n\nIdeal next steps:\n• Cold Call → Demo booked\n• Demo → POC committed, kickoff scheduled\n• POC Setup → Data Validation call scheduled\n• Data Validation → Kickoff + Mid-Trial scheduled, success criteria set\n• Mid-Trial → Ask for business; paper starts\n• Paper Process → Signed contract",
+   links:[
+     {label:"Hitchhiker's Guide to Mid-Trial Session",url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2230157317'},
+     {label:'Dashboard Cheatsheet',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2145157134'},
+   ],
+   questions:[
+     {q:'What is the intention and ideal next step for a cold call?',a:'',answered:false},
+     {q:'What must happen in a demo for a prospect to commit to a POC?',a:'',answered:false},
+     {q:'What criteria must be met before scheduling a Data Validation call?',a:'',answered:false},
+     {q:'What success criteria should be locked in by end of the Data Validation call?',a:'',answered:false},
+     {q:'What is the specific ask at Mid-Trial and how do you transition to paper process?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w3-3',col:'w3',title:'Demo Certification — Training',owner:'Chris Colosimo',tags:['cert','sales'],
+   desc:'Demo script, talk track, discovery woven into demo. Goal: connect product to their specific pain and get commitment to a POC.',
+   links:[
+     {label:'LinearB SaaS Environments (Demo Orgs)',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2465464336'},
+     {label:'Dashboard Cheatsheet',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2145157134'},
+     {label:'LinearB AI Features Demystified',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/4173725714'},
+     {label:'Cheatsheets & Quick Tips',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2118025239'},
+   ],
+   questions:[
+     {q:'What are the 3 most important discovery questions to weave into a demo?',a:'',answered:false},
+     {q:'How do you tailor the demo based on who\'s in the room (EM vs. VP vs. CTO)?',a:'',answered:false},
+     {q:'What is the before/after narrative structure we use in the demo?',a:'',answered:false},
+     {q:'How do you handle a technical objection or skeptical question mid-demo?',a:'',answered:false},
+     {q:'What is the exact closing ask at the end of a demo to get POC commitment?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w3-4',col:'w3',title:'POC Process + Trial Setup & Config Session',owner:'Chris C / Sean Huntsinger',tags:['sales','tools'],
+   desc:'Stages 3–5: Setup → Data Validation → Mid-Trial. Set success criteria on the Data Validation call. All evaluators must commit to future calls on that call.',
+   links:[
+     {label:'Account Setup Step-by-Step',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2782167055'},
+     {label:'Compatibility Matrices',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2308833281'},
+     {label:'Webhooks Guide',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2132148443'},
+     {label:'Cheatsheets & Quick Tips (Feature Flags)',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2118025239'},
+     {label:"Hitchhiker's Guide to Mid-Trial",url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2230157317'},
+     {label:'OPA Overview (enterprise on-prem)',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/4079779872'},
+   ],
+   questions:[
+     {q:'What integrations must be connected before a Data Validation call is meaningful?',a:'',answered:false},
+     {q:'Who must be present on the Data Validation call and what is the agenda?',a:'',answered:false},
+     {q:'How do you set and document success criteria with the customer?',a:'',answered:false},
+     {q:'What is the standard POC timeline and what factors commonly extend it?',a:'',answered:false},
+     {q:'What is the Mid-Trial agenda and what commitment do you ask for at the end?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w3-5',col:'w3',title:'Tools Hygiene Audit',owner:'Self-review',tags:['tools'],
+   desc:"Week 3 check: Now that Salesforce, Gong, and PandaDoc training are complete (Week 1), audit your own hygiene across all three tools. This is a practice and accountability card — not another training session.",
+   links:[
+     {label:'Cheatsheets & Quick Tips',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2118025239'},
+     {label:'LinearB SaaS Environments',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2465464336'},
+   ],
+   questions:[
+     {q:'Is your Salesforce pipeline current — all stages, close dates, and MEDDPICC fields accurate?',a:'',answered:false},
+     {q:'Are all your Gong next-step notes in the correct format (DATE - INITIALS - Next Step)?',a:'',answered:false},
+     {q:'Have you reviewed at least 2 of your own Gong call recordings this week?',a:'',answered:false},
+     {q:'Are all active deals in PandaDoc with correct contract versions and approval status?',a:'',answered:false},
+     {q:'Have you discussed your open deals and current forecast with your manager this week?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w3-6',col:'w3',title:'Shadow 2 Discovery / Demo Calls',owner:'Lydia (observe)',tags:['sales'],
+   desc:'Focus on qualification, MEDDPICC gaps, and how reps weave discovery into the demo.',
+   links:[],
+   questions:[
+     {q:'What objection handling techniques stood out in the calls you shadowed?',a:'',answered:false},
+     {q:'How did the rep weave discovery questions into the demo flow?',a:'',answered:false},
+     {q:'What MEDDPICC gaps did you observe — what would you have done differently?',a:'',answered:false},
+     {q:'How effective was the closing ask and transition to agreed next steps?',a:'',answered:false},
+     {q:'What\'s one specific technique from those calls you\'ll apply immediately?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w3-7',col:'w3',title:'Async Intro: Jeff Zapotoczny',owner:'Lydia',tags:['async'],desc:'Cross-functional alignment — VP Customer Success context.',links:[],questions:[],notes:''},
+
+  // ── WEEK 4 ──
+  {id:'w4-1',col:'w4',title:'Demo Certification — Live Exam',owner:'Chris Colosimo',tags:['cert','priority'],
+   desc:'Deliver full demo to a panel. Must pass to run solo demos. Know talk track, discovery questions, and how to connect platform to buyer pain.',
+   links:[
+     {label:'LinearB SaaS Environments (Demo Orgs)',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2465464336'},
+   ],
+   questions:[
+     {q:'Can you deliver the full demo end-to-end without referencing notes?',a:'',answered:false},
+     {q:'Do you know how to handle the top 3 objections that come up mid-demo?',a:'',answered:false},
+     {q:'Can you tailor the narrative on the fly based on what you learn in discovery?',a:'',answered:false},
+     {q:'Do you have the closing ask and POC commitment language memorized?',a:'',answered:false},
+     {q:'Are you ready to run a solo demo with a real prospect this week?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w4-2',col:'w4',title:'Product Deep Dive: Projects + Teams & Resources Tabs',owner:'Self-study (Demo Recordings)',tags:['product'],
+   desc:'Deck weeks 4–5. Q: How does LinearB track project health? How are teams structured? What visibility does this give managers?',
+   links:[
+     {label:'Dashboard Cheatsheet',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2145157134'},
+     {label:'LinearB AI Features Demystified',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/4173725714'},
+     {label:'Custom Prompts for MCP',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/4389339144'},
+     {label:'Useful Diagrams',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/3703799819'},
+     {label:'MCP Server Install w/ Claude Desktop',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/4332453904'},
+   ],
+   questions:[
+     {q:'How does LinearB track project health and what signals indicate a project is at risk?',a:'',answered:false},
+     {q:'What does the Teams tab show and who is the primary persona for that view?',a:'',answered:false},
+     {q:'How does the Resources tab help a VP Eng with capacity planning conversations?',a:'',answered:false},
+     {q:'What is the LinearB MCP server and how does it work with Claude Desktop?',a:'',answered:false},
+     {q:'How would you demo the Projects tab to an Eng Director who uses Jira for sprint tracking?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w4-3',col:'w4',title:'First Pipeline Activity',owner:'Lydia',tags:['sales','priority'],
+   desc:'10+ outbound sequences live. Target: 3+ meetings booked. Apply ICP from Ben/Ivan training. Log everything in Salesforce.',
+   links:[
+     {label:'LinearB SaaS Environments',url:'https://linearb.atlassian.net/wiki/spaces/SE/pages/2465464336'},
+   ],
+   questions:[
+     {q:'Have you launched 10+ outbound sequences with personalized messaging?',a:'',answered:false},
+     {q:'Is all sequence activity and outcomes logged accurately in Salesforce?',a:'',answered:false},
+     {q:'Do all prospects match the ICP criteria from Ben/Ivan\'s training?',a:'',answered:false},
+     {q:'Have you booked 3+ meetings and are they in the calendar with prep notes?',a:'',answered:false},
+     {q:'What are the open MEDDPICC gaps on each meeting already booked?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w4-4',col:'w4',title:'Run First Solo Discovery Call',owner:'Lydia',tags:['sales'],
+   desc:'With manager QA listening. Debrief immediately after. Use MEDDPICC to track gaps identified.',
+   links:[],
+   questions:[
+     {q:'Did you complete MEDDPICC scoring in Salesforce immediately after the call?',a:'',answered:false},
+     {q:'What was the prospect\'s primary pain and did you quantify it?',a:'',answered:false},
+     {q:'Did you identify the Economic Buyer or establish a path to reach them?',a:'',answered:false},
+     {q:'What is the agreed next step and is it logged in Salesforce with a specific date?',a:'',answered:false},
+     {q:'What would you do differently on the next call based on the debrief?',a:'',answered:false},
+   ],
+   notes:''},
+
+  {id:'w4-5',col:'w4',title:'Leadership 30-Day Check-In',owner:'Fang Yuan',tags:['sales','priority'],
+   desc:'Ramp progress review, gap assessment, Q2 pipeline goal alignment. Come with: pipeline view, open MEDDPICC gaps, top 3 asks.',
+   links:[],
+   questions:[
+     {q:'Can you walk through your full pipeline with MEDDPICC scores for each deal?',a:'',answered:false},
+     {q:'What are your top 3 asks from leadership to accelerate your ramp?',a:'',answered:false},
+     {q:'What is your Q2 pipeline goal and what is your plan to get there?',a:'',answered:false},
+     {q:'What product or process gaps have you identified that are slowing down deals?',a:'',answered:false},
+     {q:'What\'s working well in your current approach that you want to double down on?',a:'',answered:false},
+   ],
+   notes:''},
+];
+
+// ─── STATE ─────────────────────────────────────────────────────────────────────
+function loadState(){
+  try{
+    const s=localStorage.getItem('lb-lydia-v5');
+    if(s) return JSON.parse(s);
+  }catch(e){}
+  return DEFAULTS.map(c=>({...c,done:false,links:[...c.links],questions:c.questions.map(q=>({...q})),notes:c.notes||''}));
+}
+let state=loadState();
+let activeFilter='all';
+let openCardId=null;
+let dragId=null;
+let fileHandle=null;
+let mentionStart=-1;
+let mentionActive=false;
+
+function save(){
+  try{localStorage.setItem('lb-lydia-v5',JSON.stringify(state));}catch(e){}
+  debouncedFileSave();
+}
+function getCard(id){return state.find(c=>c.id===id);}
+
+// ─── RENDER ────────────────────────────────────────────────────────────────────
+function renderAll(){
+  ['w1','w2','w3','w4','done'].forEach(col=>{
+    const body=document.getElementById('body-'+col);
+    const src=state.filter(c=>col==='done'?c.done:(c.col===col&&!c.done));
+    const visible=src.filter(c=>activeFilter==='all'||c.tags.includes(activeFilter));
+    body.innerHTML='';
+    if(col==='done'&&visible.length===0){body.innerHTML='<div class="empty-state">No items completed yet</div>';}
+    visible.forEach(cd=>body.appendChild(buildCard(cd)));
+
+    const cEl=document.getElementById('cnt-'+col);
+    if(col==='done'){cEl.textContent=state.filter(c=>c.done).length;}
+    else{const t=state.filter(c=>c.col===col).length;const d=state.filter(c=>c.col===col&&c.done).length;cEl.textContent=d+'/'+t;}
+
+    const sEl=document.getElementById('stats-'+col);
+    const ssSrc=col==='done'?state.filter(c=>c.done):state.filter(c=>c.col===col);
+    sEl.innerHTML=['product','sales','tools','async','cert'].map(t=>{
+      const n=ssSrc.filter(c=>c.tags.includes(t)).length;
+      return n?`<span class="stat-chip"><span class="sdot" style="background:${TAG_COLORS[t]}"></span>${n} ${TAG_LABELS[t]}</span>`:'';
+    }).join('');
+  });
+  updateProgress();
+}
+
+function buildCard(card){
+  const div=document.createElement('div');
+  div.className='card'+(card.done?' done':'');
+  div.draggable=true;
+  div.dataset.id=card.id;
+
+  const hasLinks=card.links&&card.links.some(l=>l.url&&l.url.trim());
+  const hasQs=card.questions&&card.questions.length>0;
+  const openQs=card.questions?card.questions.filter(q=>!q.answered).length:0;
+  const hasMentions=parseMentions(card.notes||'').length>0;
+  const hasNotes=card.notes&&card.notes.trim();
+
+  div.innerHTML=`
+    <div class="card-top">
+      <div class="card-title">${card.title}</div>
+      <div class="card-actions">
+        <span class="drag-handle" draggable="false">⠿</span>
+        <div class="chk${card.done?' checked':''}" onclick="toggleDoneCard(event,'${card.id}')"></div>
+      </div>
+    </div>
+    <div class="card-owner"><div class="odot"></div><span class="oname">${card.owner}</span></div>
+    <div class="card-tags">${card.tags.map(t=>`<span class="tag t-${t}">${TAG_LABELS[t]}</span>`).join('')}</div>
+    <div class="card-footer">
+      <div class="card-indicators">
+        ${hasLinks?`<span class="ci active" title="${card.links.filter(l=>l.url).length} links">🔗 ${card.links.filter(l=>l.url).length}</span>`:''}
+        ${hasQs?`<span class="ci${openQs>0?' active':''}" title="${openQs} open Qs">❓ ${openQs}/${card.questions.length}</span>`:''}
+        ${hasNotes?`<span class="ci active" title="Has notes">✏️</span>`:''}
+        ${hasMentions?`<span class="ci mention-active" title="Has @mentions">@ ${parseMentions(card.notes||'').length}</span>`:''}
+      </div>
+      <span class="card-open-hint">Click to open →</span>
+    </div>`;
+
+  div.addEventListener('dragstart',e=>{dragId=card.id;div.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
+  div.addEventListener('dragend',()=>div.classList.remove('dragging'));
+  div.addEventListener('click',e=>{
+    if(e.target.classList.contains('chk')||e.target.classList.contains('drag-handle'))return;
+    openModal(card.id);
+  });
+  return div;
+}
+
+function updateProgress(){
+  const total=state.length,done=state.filter(c=>c.done).length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('gFill').style.width=pct+'%';
+  document.getElementById('gPct').textContent=pct+'%';
+}
+
+// ─── FILTER ────────────────────────────────────────────────────────────────────
+function setFilter(f,btn){
+  activeFilter=f;
+  document.querySelectorAll('.fb').forEach(b=>{b.className='fb';if(b.dataset.f===f)b.classList.add(f==='all'?'fa':'fa-'+f);});
+  renderAll();
+}
+
+// ─── CARD INLINE ACTIONS ───────────────────────────────────────────────────────
+function toggleDoneCard(e,id){
+  e.stopPropagation();
+  const c=getCard(id);
+  if(!c.done){
+    const open=(c.questions||[]).filter(q=>!q.answered);
+    if(open.length>0){
+      const ok=confirm(`⚠️ Gut Check: ${open.length} question${open.length>1?'s':''} not yet answered on "${c.title}".\n\nOpen the card to work through them, or click OK to mark done anyway.`);
+      if(!ok)return;
+    }
+  }
+  c.done=!c.done;save();renderAll();if(c.done)showToast('✓ '+c.title);
+}
+
+// ─── DRAG & DROP ───────────────────────────────────────────────────────────────
+function onDragOver(e){e.preventDefault();e.currentTarget.classList.add('drag-over');e.dataTransfer.dropEffect='move';}
+function onDragLeave(e){e.currentTarget.classList.remove('drag-over');}
+function onDrop(e,col){
+  e.preventDefault();e.currentTarget.classList.remove('drag-over');
+  if(!dragId)return;const c=getCard(dragId);if(!c)return;
+  if(col==='done'){c.done=true;showToast('✓ '+c.title);}else{c.col=col;c.done=false;}
+  save();renderAll();dragId=null;
+}
+
+// ─── MODAL ─────────────────────────────────────────────────────────────────────
+function openModal(id){
+  openCardId=id;linkEditSet=new Set();const card=getCard(id);
+  document.getElementById('mTitle').value=card.title;autoResize(document.getElementById('mTitle'));
+  document.getElementById('mOwner').value=card.owner;
+  document.getElementById('mDesc').value=card.desc||'';
+  document.getElementById('mNotes').value=card.notes||'';
+  document.getElementById('mChk').className='big-chk'+(card.done?' checked':'');
+
+  const tagsRow=document.getElementById('mTagsRow');
+  tagsRow.innerHTML='<span class="flabel" style="margin-right:2px;">Labels:</span>';
+  Object.keys(TAG_LABELS).forEach(t=>{
+    const btn=document.createElement('button');
+    btn.className='modal-tag-toggle t-'+t+(card.tags.includes(t)?' on':'');
+    btn.textContent=TAG_LABELS[t];btn.onclick=()=>{toggleTag(id,t);btn.classList.toggle('on');};
+    tagsRow.appendChild(btn);
+  });
+
+  renderModalLinks(card);renderModalQuestions(card);
+  const mr=document.getElementById('mMoveRow');mr.innerHTML='';
+  Object.entries(COL_LABELS).forEach(([col,label])=>{
+    const b=document.createElement('button');
+    const cur=(col==='done'&&card.done)||(col===card.col&&!card.done);
+    b.className='move-btn'+(cur?' current-col':'');b.textContent=label;b.onclick=()=>moveCard(id,col);
+    mr.appendChild(b);
+  });
+  document.getElementById('modalOverlay').classList.remove('hidden');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.add('hidden');
+  document.body.style.overflow='';openCardId=null;hideMentionDropdown();renderAll();
+}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+
+function requestModalDone(){
+  const c=getCard(openCardId);
+  if(!c.done){
+    const open=(c.questions||[]).filter(q=>!q.answered);
+    if(open.length>0){
+      const bl=document.getElementById('gcBlocker');
+      const msg=document.getElementById('gcBlockerMsg');
+      msg.textContent=`🧠 ${open.length} gut-check question${open.length>1?'s':''} still unanswered.`;
+      bl.classList.add('show');
+      bl.scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
+  }
+  toggleModalDone();
+}
+function toggleModalDone(){
+  const c=getCard(openCardId);c.done=!c.done;
+  document.getElementById('mChk').className='big-chk'+(c.done?' checked':'');
+  document.getElementById('gcBlocker').classList.remove('show');
+  save();renderAll();if(c.done)showToast('✓ '+c.title);
+}
+function dismissBlocker(){document.getElementById('gcBlocker').classList.remove('show');}
+function forceDone(){document.getElementById('gcBlocker').classList.remove('show');toggleModalDone();}
+
+function saveModal(){
+  if(!openCardId)return;
+  const c=getCard(openCardId);
+  c.title=document.getElementById('mTitle').value;
+  c.owner=document.getElementById('mOwner').value;
+  c.desc=document.getElementById('mDesc').value;
+  c.notes=document.getElementById('mNotes').value;
+  save();
+}
+
+function toggleTag(id,tag){const c=getCard(id);const i=c.tags.indexOf(tag);if(i>=0)c.tags.splice(i,1);else c.tags.push(tag);save();}
+
+function moveCard(id,col){
+  const c=getCard(id);
+  if(col==='done'){c.done=true;}else{c.col=col;c.done=false;}
+  save();
+  document.getElementById('mMoveRow').querySelectorAll('.move-btn').forEach((b,i)=>{
+    const col2=Object.keys(COL_LABELS)[i];
+    const cur=(col2==='done'&&c.done)||(col2===c.col&&!c.done);
+    b.className='move-btn'+(cur?' current-col':'');
+  });
+  document.getElementById('mChk').className='big-chk'+(c.done?' checked':'');
+  showToast('Moved to '+COL_LABELS[col]);
+}
+
+// ─── MODAL LINKS ───────────────────────────────────────────────────────────────
+let linkEditSet=new Set(); // indices currently in edit mode
+
+function renderModalLinks(card){
+  const list=document.getElementById('mLinksList');list.innerHTML='';
+  (card.links||[]).forEach((link,i)=>{
+    const wrap=document.createElement('div');
+    if(linkEditSet.has(i)||!link.url){
+      // Edit mode
+      wrap.className='link-row';
+      wrap.innerHTML=`
+        <input class="link-label-input" type="text" value="${esc(link.label||'')}" placeholder="Label" oninput="updateLink(${i},'label',this.value)">
+        <input class="link-input" type="url" value="${esc(link.url||'')}" placeholder="https://..." oninput="updateLink(${i},'url',this.value)" onkeydown="if(event.key==='Enter')saveLinkEdit(${i})">
+        <button class="icon-btn confirm" title="Save" onclick="saveLinkEdit(${i})">✓</button>
+        <button class="icon-btn" title="Remove" onclick="removeLink(${i})">✕</button>`;
+    } else {
+      // View mode — clickable chip
+      wrap.className='link-chip';
+      wrap.innerHTML=`
+        <span class="link-chip-icon">🔗</span>
+        <a href="${esc(link.url)}" target="_blank" title="${esc(link.url)}">${esc(link.label||link.url)}</a>
+        <div class="link-chip-actions">
+          <button class="icon-btn" title="Edit" onclick="editLink(${i})">✎</button>
+          <button class="icon-btn" title="Remove" onclick="removeLink(${i})">✕</button>
+        </div>`;
+    }
+    list.appendChild(wrap);
+  });
+}
+function editLink(i){linkEditSet.add(i);renderModalLinks(getCard(openCardId));}
+function saveLinkEdit(i){linkEditSet.delete(i);renderModalLinks(getCard(openCardId));}
+function addLink(){const c=getCard(openCardId);if(!c.links)c.links=[];const idx=c.links.length;c.links.push({label:'',url:''});linkEditSet.add(idx);save();renderModalLinks(c);}
+function updateLink(i,field,val){const c=getCard(openCardId);c.links[i][field]=val;save();}
+function removeLink(i){const c=getCard(openCardId);c.links.splice(i,1);linkEditSet.delete(i);save();renderModalLinks(c);}
+
+// ─── GUT CHECK (questions) ─────────────────────────────────────────────────────
+function renderModalQuestions(card){
+  const list=document.getElementById('mQuestionsList');list.innerHTML='';
+  (card.questions||[]).forEach((q,i)=>{
+    const wrap=document.createElement('div');
+    wrap.className='gc-item'+(q.answered?' known':'');
+    wrap.innerHTML=`
+      <div class="gc-header">
+        <div class="gc-num">${q.answered?'✓':(i+1)}</div>
+        <div class="gc-q">${esc(q.q||'Type question here...')}</div>
+        <button class="gc-del" onclick="removeQuestion(${i})" title="Remove">✕</button>
+      </div>
+      <div class="gc-body">
+        ${!q.answered&&q.q?`<div class="gc-answer-label">Your answer</div>
+        <textarea class="gc-answer${q.a?' answered-style':''}" rows="2" placeholder="Write your answer before marking as known..." oninput="updateQuestion(${i},'a',this.value);autoGcResize(this)">${esc(q.a||'')}</textarea>`:''}
+        ${q.answered?`<div style="font-size:11px;color:var(--text-dim);font-style:italic;padding:2px 0;">${esc(q.a||'Marked as known.')}</div>`:''}
+        <div class="gc-footer">
+          <button class="gc-know-btn${q.answered?' known':''}" onclick="toggleAnswered(${i})">
+            ${q.answered?'✓ Known — undo':'✓ I know this'}
+          </button>
+        </div>
+      </div>`;
+    // editable question text on click of the question itself
+    const qEl=wrap.querySelector('.gc-q');
+    qEl.contentEditable=!q.answered;
+    qEl.spellcheck=true;
+    qEl.style.outline='none';
+    qEl.oninput=()=>{updateQuestion(i,'q',qEl.textContent);};
+    if(!q.q){setTimeout(()=>{qEl.focus();},0);}
+    list.appendChild(wrap);
+  });
+}
+function autoGcResize(el){el.style.height='auto';el.style.height=el.scrollHeight+'px';}
+function addQuestion(){
+  const c=getCard(openCardId);if(!c.questions)c.questions=[];c.questions.push({q:'',a:'',answered:false});
+  save();renderModalQuestions(c);
+}
+function updateQuestion(i,field,val){const c=getCard(openCardId);c.questions[i][field]=val;save();}
+function toggleAnswered(i){
+  const c=getCard(openCardId);
+  c.questions[i].answered=!c.questions[i].answered;
+  if(c.questions[i].answered)document.getElementById('gcBlocker').classList.remove('show');
+  save();renderModalQuestions(c);
+}
+function removeQuestion(i){const c=getCard(openCardId);c.questions.splice(i,1);save();renderModalQuestions(c);}
+
+// ─── @MENTION SYSTEM ───────────────────────────────────────────────────────────
+function parseMentions(text){
+  const handles=TEAM.map(m=>m.handle);
+  const found=[];
+  const regex=/@(\w+)/g;let m;
+  while((m=regex.exec(text))!==null){
+    const t=TEAM.find(p=>p.handle.toLowerCase()===m[1].toLowerCase());
+    if(t&&!found.find(f=>f.handle===t.handle))found.push(t);
+  }
+  return found;
+}
+
+function onNotesInput(e){
+  const ta=e.target;
+  const val=ta.value;
+  const pos=ta.selectionStart;
+
+  // Find if cursor is after an @
+  let i=pos-1;
+  while(i>=0&&val[i]!=='@'&&val[i]!==' '&&val[i]!=='\n')i--;
+
+  if(i>=0&&val[i]==='@'){
+    mentionStart=i;
+    const query=val.slice(i+1,pos);
+    showMentionDropdown(ta,query);
+  } else {
+    hideMentionDropdown();
+  }
+}
+
+let ddSelectedIdx=-1;
+function showMentionDropdown(ta,query){
+  const filtered=TEAM.filter(m=>
+    m.name.toLowerCase().includes(query.toLowerCase())||
+    m.handle.toLowerCase().includes(query.toLowerCase())
+  );
+  if(filtered.length===0){hideMentionDropdown();return;}
+
+  const rect=ta.getBoundingClientRect();
+  const dd=document.getElementById('mentionDropdown');
+  dd.style.top=(rect.bottom+4+window.scrollY)+'px';
+  dd.style.left=rect.left+'px';
+  dd.style.display='block';
+  ddSelectedIdx=0;
+
+  dd.innerHTML=filtered.map((m,i)=>`
+    <div class="mention-item${i===0?' selected':''}" data-handle="${m.handle}" data-name="${m.name}" onmousedown="insertMention('${m.handle}','${m.name}')">
+      <div class="mention-name">@${m.name}${!m.userId?'<span class="mention-no-slack"> (no Slack)</span>':''}</div>
+      <div class="mention-role">${m.role}</div>
+    </div>`).join('');
+
+  // Arrow key navigation
+  ta.onkeydown=e=>{
+    if(dd.style.display==='none')return;
+    const items=dd.querySelectorAll('.mention-item');
+    if(e.key==='ArrowDown'){e.preventDefault();ddSelectedIdx=Math.min(ddSelectedIdx+1,items.length-1);items.forEach((el,i)=>el.classList.toggle('selected',i===ddSelectedIdx));}
+    else if(e.key==='ArrowUp'){e.preventDefault();ddSelectedIdx=Math.max(ddSelectedIdx-1,0);items.forEach((el,i)=>el.classList.toggle('selected',i===ddSelectedIdx));}
+    else if(e.key==='Enter'&&ddSelectedIdx>=0){
+      e.preventDefault();const sel=items[ddSelectedIdx];
+      if(sel)insertMention(sel.dataset.handle,sel.dataset.name);
+    } else if(e.key==='Escape'){hideMentionDropdown();}
+  };
+}
+
+function hideMentionDropdown(){
+  document.getElementById('mentionDropdown').style.display='none';
+  const ta=document.getElementById('mNotes');if(ta)ta.onkeydown=null;
+}
+
+function insertMention(handle,name){
+  const ta=document.getElementById('mNotes');
+  if(!ta)return;
+  const val=ta.value;const pos=ta.selectionStart;
+  const before=val.slice(0,mentionStart);
+  const after=val.slice(pos);
+  ta.value=before+'@'+handle+' '+after;
+  const newPos=before.length+handle.length+2;
+  ta.setSelectionRange(newPos,newPos);
+  ta.focus();hideMentionDropdown();
+  saveModal();
+}
+
+// ─── FILE SYSTEM PERSISTENCE ───────────────────────────────────────────────────
+const DB_NAME='lb-board-fh';const DB_STORE='handles';
+
+async function openIDB(){
+  return new Promise((res,rej)=>{
+    const req=indexedDB.open(DB_NAME,1);
+    req.onupgradeneeded=e=>e.target.result.createObjectStore(DB_STORE);
+    req.onsuccess=e=>res(e.target.result);
+    req.onerror=e=>rej(e);
+  });
+}
+async function storeHandle(h){
+  const db=await openIDB();
+  const tx=db.transaction(DB_STORE,'readwrite');
+  tx.objectStore(DB_STORE).put(h,'boardState');
+  return new Promise(res=>tx.oncomplete=res);
+}
+async function getStoredHandle(){
+  const db=await openIDB();
+  const tx=db.transaction(DB_STORE,'readonly');
+  return new Promise(res=>{ const req=tx.objectStore(DB_STORE).get('boardState');req.onsuccess=e=>res(e.target.result);req.onerror=()=>res(null); });
+}
+
+async function connectFile(){
+  if(!('showSaveFilePicker' in window)){
+    showToast('File System API not supported in this browser. Use Chrome.',true);return;
+  }
+  try{
+    const h=await window.showSaveFilePicker({
+      suggestedName:'board-state.json',
+      types:[{description:'JSON',accept:{'application/json':['.json']}}]
+    });
+    fileHandle=h;await storeHandle(h);
+    await writeToFile();
+    updateSyncUI(true);
+    document.getElementById('syncBanner').classList.add('hidden');
+    showToast('✓ Auto-save connected');
+  }catch(e){if(e.name!=='AbortError')showToast('Could not connect file',true);}
+}
+
+async function loadFileHandle(){
+  if(!('showSaveFilePicker' in window))return;
+  try{
+    const h=await getStoredHandle();
+    if(!h)return;
+    const perm=await h.queryPermission({mode:'readwrite'});
+    if(perm==='granted'){fileHandle=h;updateSyncUI(true);document.getElementById('syncBanner').classList.add('hidden');}
+    else{
+      const req=await h.requestPermission({mode:'readwrite'});
+      if(req==='granted'){fileHandle=h;updateSyncUI(true);document.getElementById('syncBanner').classList.add('hidden');}
+    }
+  }catch(e){}
+}
+
+async function writeToFile(){
+  if(!fileHandle)return;
+  try{
+    const perm=await fileHandle.queryPermission({mode:'readwrite'});
+    if(perm!=='granted'){const r=await fileHandle.requestPermission({mode:'readwrite'});if(r!=='granted')return;}
+    const w=await fileHandle.createWritable();
+    await w.write(JSON.stringify(buildExportState(),null,2));
+    await w.close();
+  }catch(e){}
+}
+
+function buildExportState(){
+  const mentions={};
+  state.forEach(card=>{
+    const tagged=parseMentions(card.notes||'');
+    tagged.forEach(person=>{
+      if(!mentions[person.userId||person.handle])mentions[person.userId||person.handle]={person,cards:[]};
+      mentions[person.userId||person.handle].cards.push({
+        cardId:card.id,cardTitle:card.title,col:card.col,
+        note:card.notes,
+        openQuestions:(card.questions||[]).filter(q=>!q.answered).map(q=>q.q)
+      });
+    });
+  });
+  return {
+    schemaVersion:2,lastUpdated:new Date().toISOString(),
+    todayDate:new Date().toLocaleDateString('en-US',{year:'numeric',month:'2-digit',day:'2-digit'}),
+    mentionsByPerson:mentions,
+    cards:state.map(c=>({id:c.id,col:c.col,done:c.done,title:c.title,owner:c.owner,tags:c.tags,notes:c.notes,
+      openQuestions:(c.questions||[]).filter(q=>!q.answered).map(q=>q.q)}))
+  };
+}
+
+let fileSaveTimeout=null;
+function debouncedFileSave(){clearTimeout(fileSaveTimeout);fileSaveTimeout=setTimeout(writeToFile,800);}
+
+function updateSyncUI(connected){
+  const dot=document.getElementById('syncDot');const btn=document.getElementById('fileBtn');const label=document.getElementById('fileBtnLabel');
+  if(connected){dot.className='sync-dot live';btn.classList.add('connected');label.textContent='Auto-saving';}
+  else{dot.className='sync-dot';btn.classList.remove('connected');label.textContent='Connect file';}
+}
+
+// ─── SLACK TOKEN ───────────────────────────────────────────────────────────────
+function getSlackToken(){return localStorage.getItem('lb-slack-token')||'';}
+function saveToken(){
+  const val=document.getElementById('eodTokenInput').value.trim();
+  if(!val){showToast('Paste a Slack bot token first',true);return;}
+  localStorage.setItem('lb-slack-token',val);
+  document.getElementById('eodTokenOk').classList.remove('hidden');
+  showToast('Slack token saved');
+}
+function onTokenInput(){document.getElementById('eodTokenOk').classList.add('hidden');}
+
+// ─── EOD SUMMARY MODAL ─────────────────────────────────────────────────────────
+function openEOD(){
+  const exp=buildExportState();
+  document.getElementById('eodDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  // restore saved token
+  const tok=getSlackToken();
+  const inp=document.getElementById('eodTokenInput');
+  if(tok){inp.value=tok;document.getElementById('eodTokenOk').classList.remove('hidden');}
+  else{inp.value='';document.getElementById('eodTokenOk').classList.add('hidden');}
+
+  const body=document.getElementById('eodBody');
+  const people=Object.values(exp.mentionsByPerson);
+  if(people.length===0){
+    body.innerHTML='<div class="eod-empty">No @mentions found in any notes yet.<br>Open a card, write a note and type @Name to tag a teammate.</div>';
+  } else {
+    body.innerHTML=people.map(({person,cards})=>`
+      <div class="eod-person" id="eod-person-${person.userId||person.handle}">
+        <div class="eod-person-hdr">
+          <div class="eod-person-avatar">${person.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
+          <div><div class="eod-person-name">${person.name}</div><div class="eod-person-role">${person.role}</div></div>
+          ${!person.userId?'<span class="eod-no-slack">No Slack ID</span>':'<span class="eod-send-status" id="eod-st-'+person.userId+'"></span>'}
+        </div>
+        ${cards.map(c=>`
+          <div class="eod-item">
+            <div class="eod-card-title">📋 ${c.cardTitle}</div>
+            <div class="eod-note">${esc(c.note)}</div>
+            ${c.openQuestions.length?`<div style="margin-top:5px;font-size:10.5px;color:var(--text-dim);">Open Qs: ${c.openQuestions.map(q=>`<em>${esc(q)}</em>`).join(', ')}</div>`:''}
+          </div>`).join('')}
+      </div>`).join('');
+  }
+  document.getElementById('eodOverlay').classList.remove('hidden');
+}
+function closeEOD(){document.getElementById('eodOverlay').classList.add('hidden');}
+function closeEODOutside(e){if(e.target===document.getElementById('eodOverlay'))closeEOD();}
+
+function buildSlackMsg(person,cards){
+  const today=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  const items=cards.map(c=>{
+    let txt=`*${c.cardTitle}*\n${c.note}`;
+    if(c.openQuestions.length) txt+=`\n_Open questions: ${c.openQuestions.join(' · ')}_`;
+    return txt;
+  }).join('\n\n');
+  return `Hi ${person.name.split(' ')[0]} 👋 — Lydia tagged you in her onboarding board on ${today}:\n\n${items}\n\n_Reply here or grab time with her directly._`;
+}
+
+async function sendEODNow(){
+  const token=getSlackToken();
+  if(!token){showToast('Add a Slack bot token first (paste it below)',true);return;}
+  const exp=buildExportState();
+  const people=Object.values(exp.mentionsByPerson).filter(({person})=>person.userId);
+  if(!people.length){showToast('No tagged teammates with Slack IDs to message',true);return;}
+
+  const btn=document.getElementById('eodSendBtn');
+  btn.disabled=true;btn.textContent='Sending…';
+
+  let sent=0,failed=0;
+  for(const {person,cards} of people){
+    const st=document.getElementById('eod-st-'+person.userId);
+    if(st){st.className='eod-send-status sending';st.textContent='sending…';}
+    try{
+      const res=await fetch('https://slack.com/api/chat.postMessage',{
+        method:'POST',
+        headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},
+        body:JSON.stringify({channel:person.userId,text:buildSlackMsg(person,cards)})
+      });
+      const data=await res.json();
+      if(data.ok){
+        if(st){st.className='eod-send-status sent';st.textContent='✓ sent';}
+        sent++;
+      } else {
+        if(st){st.className='eod-send-status failed';st.textContent='✗ '+(data.error||'failed');}
+        failed++;
+      }
+    }catch(err){
+      if(st){st.className='eod-send-status failed';st.textContent='✗ network error';}
+      failed++;
+    }
+  }
+  btn.disabled=false;btn.textContent='Send DMs';
+  if(failed===0) showToast(`✓ Sent to ${sent} teammate${sent!==1?'s':''}`);
+  else showToast(`${sent} sent · ${failed} failed — check token & permissions`,true);
+  await writeToFile();
+}
+
+// ─── UTILS ─────────────────────────────────────────────────────────────────────
+function autoResize(el){el.style.height='auto';el.style.height=el.scrollHeight+'px';}
+function esc(str){return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function showToast(msg,warn=false){
+  const t=document.getElementById('toast');t.textContent=msg;t.className='toast'+(warn?' warn':'')+' show';
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(openCardId)closeModal();
+    if(!document.getElementById('eodOverlay').classList.contains('hidden'))closeEOD();
+  }
+});
+
+// ─── INIT ──────────────────────────────────────────────────────────────────────
+renderAll();
+loadFileHandle();
+setInterval(writeToFile,120000); // auto-save every 2 min
+</script>
+</body>
+</html>
